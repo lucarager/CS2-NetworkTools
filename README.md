@@ -38,7 +38,7 @@ It is the spiritual successor to [Network Multitool](https://steamcommunity.com/
 - **Real-time preview:** see the result of every change before you apply it.
 - **Interactive handles and parameters:** drag handles in the world or adjust values in the sidebar.
 - **Network filtering:** choose which network types to target: roads, paths, rail, waterways, or invisible paths.
-- **View options:** toggle underground view, the zone grid, and invisible network visibility.
+- **View options:** switch to underground view to see and select underground networks, or toggle the zone grid and invisible network visibility.
 - **Keyboard shortcuts:** select tools with `Shift+1` to `Shift+9`, toggle the panel with `Shift+T`, and apply with `Enter`. You can rebind all of them in the settings.
 
 ## How to use
