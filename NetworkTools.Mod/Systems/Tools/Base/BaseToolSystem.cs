@@ -797,7 +797,9 @@ namespace NetworkTools.Systems.Tools {
         public override void InitializeRaycast() {
             base.InitializeRaycast();
 
-            m_ToolRaycastSystem.collisionMask   = CollisionMask.OnGround | CollisionMask.Overground | CollisionMask.Underground;
+            m_ToolRaycastSystem.collisionMask   = requireUnderground
+                ? CollisionMask.Underground
+                : CollisionMask.OnGround | CollisionMask.Overground;
             m_ToolRaycastSystem.typeMask        = TypeMask.Net;
             m_ToolRaycastSystem.netLayerMask    = Layer.All;
             m_ToolRaycastSystem.iconLayerMask   = IconLayerMask.None;
