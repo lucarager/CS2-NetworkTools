@@ -50,10 +50,13 @@ It is the spiritual successor to [Network Multitool](https://steamcommunity.com/
 ## Support
 For help and feedback, join the [CS2 Modding Discord](https://discord.gg/C2XQUYHwuV).
 
-When you report a bug, please share your logs and playset with **Skyve**. A copy of your save helps a lot too. Without logs, most bugs are very hard to fix.
+When you report a bug, please use the [bug report form](https://github.com/lucarager/CS2-NetworkTools/issues/new?template=bug_report.yml) and share your logs and playset with **Skyve**. A copy of your save helps a lot too. Without logs, most bugs are very hard to fix.
 
 ## Translations
 Translations are managed on [Crowdin](https://crowdin.com/project/networktools-cs2). To help translate the mod into your language, join the project there or ask on the [Discord](https://discord.gg/C2XQUYHwuV).
+
+## Contributing
+Bug reports, feature ideas, and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: for anything bigger than a small fix, please agree on the approach in an issue before you start coding.
 
 ## Development
 
