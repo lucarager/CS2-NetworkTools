@@ -1,0 +1,109 @@
+name: Bug report
+description: Something in Network Tools doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Exact steps and logs matter most; the description can be short.
+        For help using the mod, ask on the [Discord](https://discord.gg/C2XQUYHwuV) instead.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you report
+      options:
+        - label: I'm on the latest version of Network Tools.
+          required: true
+        - label: I searched the existing issues and this one isn't there yet.
+          required: true
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Network Tools version
+      description: Shown in Skyve and on Paradox Mods.
+      placeholder: "1.7.0"
+    validations:
+      required: true
+
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version
+      description: Shown at the bottom of the game's main menu.
+      placeholder: "1.7.0f1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - Add Node
+        - Remove Node
+        - Super Node
+        - Slope
+        - Curve
+        - Connect
+        - Parallel
+        - Generate
+        - Panel, settings or keybindings
+        - Not sure / several
+    validations:
+      required: true
+
+  - type: input
+    id: mode
+    attributes:
+      label: Mode and options
+      description: The tool's mode and any toggles you had on, if it applies.
+      placeholder: "Connect, Complex curve, Tunnel on"
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: A few sentences. What you saw, and what you expected instead. If the game crashed, say when (on apply, on save, on load...).
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact steps, starting from a loaded city. Include the kind of network (road type, rail, path...).
+      placeholder: |
+        1. Select the Slope tool, Constant mode
+        2. Click the first and last node of a 4-lane road over a hill
+        3. Press Apply
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Without logs most bugs can't be fixed. Either:
+        - In **Skyve**, create a log zip and attach it here (it includes your playset), or
+        - Attach `NetworkTools.log` and `Player.log` from `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Logs\`.
+
+        Reproduce the bug first, then attach the logs before restarting the game.
+      placeholder: Drag the files here.
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots, video or save
+      description: A screenshot or short video helps a lot. A save where the bug happens helps the most (zip it, or link to it).
+
+  - type: textarea
+    id: other-mods
+    attributes:
+      label: Other mods
+      description: Other mods you use that touch roads, tools or the UI. Does the bug still happen with only Network Tools and its dependencies?
