@@ -40,6 +40,7 @@ Follow [Development](README.md#development) in the README. The parts people trip
 - **Stay fast.** Heavy geometry goes in Burst jobs. No per-frame allocations on the main thread, and no work while the tool is inactive.
 - **Localize every string.** Each l10n key needs an entry in `NetworkTools.Mod/L10n/EnUsConfig.cs`.
 - **Play well with other mods.** Prefer an ECS system to a Harmony patch, and explain any patch in the PR. Don't take keybindings the game or popular mods use.
+- **Try it with popular mods.** If you can, check your change with a few common road and tool mods enabled, such as Anarchy, Move It, Road Builder and Traffic. Nobody expects every combination; say in the PR which ones you tried.
 - **Hide unfinished work.** Mark an unready mode `Disabled` in its `[EnumOption]`. Debug builds unlock it; Release builds keep it off.
 - **Match the rest of the mod.** Reuse the existing parameter widgets, handles and icon style.
 
@@ -55,9 +56,14 @@ Follow [Development](README.md#development) in the README. The parts people trip
 
 ## Tests
 
-- Pure logic and geometry gets unit tests in `NetworkTools.Tests/`. [Testing](README.md#testing) explains how to run them, including under Mono.
+Try every change in the game on a **Release** build, and say in the PR what you tried. That part is required.
+
+Add automated tests wherever the change allows it. A test keeps the next change from quietly breaking yours, and it shows the reviewer which cases you thought about.
+
+- Pure logic and geometry goes in unit tests in `NetworkTools.Tests/`. They run outside the game in seconds; [Testing](README.md#testing) explains how, including under Mono.
 - Flows that need the game can get a scenario in `NetworkTools.Mod/Tests/Integration/`.
-- Try every change in the game on a **Release** build, and say in the PR what you tried.
+
+If a change could have tests and doesn't, say why in the PR. Expect to be asked for them on new geometry or math.
 
 ## Pull requests
 

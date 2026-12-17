@@ -19,12 +19,12 @@ Closes #
 
 ## Checklist
 
-- [ ] For a feature or behavior change: the approach was agreed on in the linked issue, and no mode goes over 5 parameters ([DESIGN.md](https://github.com/lucarager/CS2-NetworkTools/blob/main/DESIGN.md)).
+- [ ] For a feature or behavior change: the approach was agreed on in the linked issue, including any mode over 5 parameters ([DESIGN.md](https://github.com/lucarager/CS2-NetworkTools/blob/main/DESIGN.md)).
 - [ ] The PR does one thing, with no unrelated changes or reformatting.
 - [ ] Built with `dotnet build CS2-NetworkTools.sln` and tried in the game on a Release build.
 - [ ] The preview matches what Apply builds.
 - [ ] The result is plain game data: no components, running systems or saved data left behind in the city.
 - [ ] Every new UI string has a key in `L10n/EnUsConfig.cs`.
-- [ ] Tests added or updated where the logic can be tested outside the game.
+- [ ] Tests added or updated, or the description says why not.
 - [ ] For a change players notice: an entry in `NetworkTools.Mod/Properties/Changelog/unreleased/`.
 - [ ] I understand every line of this change and checked every claim in this description. If I used AI tools, I say so above.

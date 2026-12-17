@@ -2,6 +2,8 @@
 
 Read this before proposing a new tool, mode, option or preset. Each one is UI that players have to learn, and every combination of them has to be tested.
 
+These are strong defaults. If your idea needs to break one, say which and why in the issue, and we'll talk it through before you build it.
+
 ## Tools, modes, options and presets
 
 - **A tool** is defined by what you click and the kind of result you get. Node tools change topology, shape tools reshape an existing path, and creation tools lay new network.
@@ -40,15 +42,15 @@ A "preset" that needs its own geometry code is a mode, whatever it's called, and
 ## Is it general enough?
 
 - Would a typical city builder use it in a normal session?
-- Can existing modes get the same result in a few more steps? If so and it's niche, it stays out.
+- Can existing modes get the same result in a few more steps? If so and it's niche, it probably stays out.
 - Every option doubles the cases where the preview must match the apply. Three Slope modes with Tunnel on and off are already six.
 
 Generate's grid mode is the counterexample: about a dozen parameters, a lot of work, little use. Don't cite it as precedent.
 
 ## The budget
 
-- **At most 5 parameters per mode**, not counting the network picker. Shared options like Tunnel count.
-- **No "More" or "Advanced" section.** A mode that needs one should be simplified, or it doesn't fit Network Tools.
+- **Aim for 5 parameters per mode at most**, not counting the network picker. Shared options like Tunnel count. Going over needs a reason in the issue.
+- **Avoid a "More" or "Advanced" section.** Needing one usually means the mode should be simplified, or it doesn't fit Network Tools.
 
 ## The player experience
 
