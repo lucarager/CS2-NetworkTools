@@ -1,0 +1,67 @@
+# Checks what can be checked without the game. The mod itself can't be built here: it compiles
+# against the game's assemblies, which come from a local install of the modding toolchain.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ui:
+    name: UI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: NetworkTools.Mod/UI
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: NetworkTools.Mod/UI/package-lock.json
+
+      - name: Generate the UI parameter bindings
+        working-directory: .
+        run: >
+          dotnet run --project NetworkTools.Codegen -c Release --
+          NetworkTools.Mod/Systems
+          NetworkTools.Mod/UI/src/generated/parameters.generated.ts
+          --configuration Release
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      # Lints only the files a pull request changes, so the existing code can be brought in line
+      # gradually.
+      - name: Lint changed files
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          mapfile -t files < <(git diff --name-only --relative --diff-filter=ACMR "origin/$BASE_REF...HEAD" -- src | grep -E '\.(ts|tsx)$' || true)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No UI source files changed."
+            exit 0
+          fi
+          printf '%s\n' "${files[@]}"
+          npx eslint "${files[@]}"
