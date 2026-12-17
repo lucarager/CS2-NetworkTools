@@ -90,7 +90,7 @@ You can use AI tools for code and for drafting text. You're still the author of 
 - Check every claim. If the PR says you tested in the game, you did. If it says it fixes a crash, you reproduced the crash and saw it stop.
 - Edit generated text until it reads like you. Delete any sentence you wouldn't have written.
 - Test in the game. A clean build says nothing about whether the tool works.
-- Leave out generated docs, agent instruction files and rewrites nobody asked for.
+- Keep the PR to the change itself: no generated docs, agent instruction files or unrelated rewrites.
 - Say in the PR that you used AI, and for what.
 
 ## Review
