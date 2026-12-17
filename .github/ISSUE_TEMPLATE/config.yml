@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help, questions and early ideas
+    url: https://discord.gg/C2XQUYHwuV
+    about: For help using the mod, or to talk through an idea before it's a feature request, ask on the CS2 Modding Discord.
+  - name: Translations
+    url: https://crowdin.com/project/networktools-cs2
+    about: Translations are managed on Crowdin. Join the project there to add or fix a language.

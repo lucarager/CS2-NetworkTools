@@ -1,0 +1,76 @@
+name: Feature request
+description: Suggest a new tool, mode, or improvement.
+labels: ["feature request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Start with the problem: what you're trying to build and what makes it hard today. A few sentences in your own words and a screenshot are plenty.
+        For a new tool, mode or option, [DESIGN.md](https://github.com/lucarager/CS2-NetworkTools/blob/main/DESIGN.md) explains how we decide what goes in.
+        If you'd like to build it yourself, please wait for a go-ahead on this issue before you start: see [CONTRIBUTING.md](https://github.com/lucarager/CS2-NetworkTools/blob/main/CONTRIBUTING.md#before-you-write-code).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you suggest
+      options:
+        - label: I searched the existing issues and this hasn't been suggested yet.
+          required: true
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - Add Node
+        - Remove Node
+        - Slide Node
+        - Super Node
+        - Slope
+        - Curve
+        - Connect
+        - Parallel
+        - Generate
+        - Panel, settings or keybindings
+        - A new tool
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: A few sentences. What you want to build in your city, and what gets in the way with the tools you have now.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: How you imagine it working in the game. Sketches and screenshots help.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you do it today?
+      description: "Workarounds, other mods, or how Network Multitool did it in Cities: Skylines 1."
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Real-world examples, screenshots from other games or mods, anything that shows what you mean.
+
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to build it?
+      options:
+        - "No"
+        - Yes, I'd like to send a pull request
+        - Maybe, with some guidance
+    validations:
+      required: true

@@ -1,0 +1,51 @@
+# Requires a changelog entry on pull requests whose title starts with feat or fix, and checks the
+# format of every entry. The "skip changelog" label lifts the requirement.
+name: Changelog
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: changelog-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changelog:
+    name: Changelog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require an entry for features and fixes
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE_REF: ${{ github.base_ref }}
+          SKIP: ${{ contains(github.event.pull_request.labels.*.name, 'skip changelog') }}
+        run: |
+          if [ "$SKIP" = "true" ]; then
+            echo "The 'skip changelog' label is set: no entry needed."
+            exit 0
+          fi
+          shopt -s nocasematch
+          if [[ ! "$TITLE" =~ ^(feat|fix)(\(.*\))?!?: ]]; then
+            echo "The title doesn't start with feat or fix: no entry needed."
+            exit 0
+          fi
+          added=$(git diff --name-only --diff-filter=AM "origin/$BASE_REF...HEAD" -- NetworkTools.Mod/Properties/Changelog/unreleased | grep -v '/README\.md$' || true)
+          if [ -n "$added" ]; then
+            echo "Changelog entries in this PR:"
+            echo "$added"
+            exit 0
+          fi
+          echo "::error::A feat or fix PR needs a changelog entry: a file in NetworkTools.Mod/Properties/Changelog/unreleased/. See the README in that folder."
+          exit 1
+
+      - name: Check the entries
+        shell: pwsh
+        run: ./scripts/Release.ps1
