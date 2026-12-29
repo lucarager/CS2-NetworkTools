@@ -172,6 +172,7 @@ namespace NetworkTools.Systems.Tools {
         ///     Tool System
         /// </summary>
         protected RenderingSystem m_RenderingSystem;
+        private   bool            m_PreviousMarkersVisible;
 
         /// <summary>
         ///     Secondary apply action (usually right click)
@@ -646,6 +647,7 @@ namespace NetworkTools.Systems.Tools {
             SelectedViews = settings != null
                                 ? (ViewOption)settings.SavedSelectedViews & AvailableViews
                                 : ViewOption.None;
+            m_PreviousMarkersVisible = m_RenderingSystem.markersVisible;
             RefreshViews();
             AnarchyEnabled = SupportsAnarchy && (settings?.SavedAnarchyEnabled ?? false);
             RefreshAnarchy();
@@ -682,7 +684,7 @@ namespace NetworkTools.Systems.Tools {
             m_CourseSplitSystem.Enabled   = true;
 
             // Cleanup rendering state
-            m_RenderingSystem.markersVisible = false;
+            m_RenderingSystem.markersVisible = m_PreviousMarkersVisible;
 
             // Cleanup handles
             CleanupHandles();
